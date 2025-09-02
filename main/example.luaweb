@@ -1,0 +1,7 @@
+local luaweb = require("luaweb")
+local luawebMainObject = luaweb.new({ foo = "bar" })
+
+luawebMainObject:editProperties("w", { bar = "foo" })
+local html = luawebMainObject:convertToHtml()
+html:compile(arg[0])
+print(luawebMainObject.html)

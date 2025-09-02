@@ -1,0 +1,40 @@
+-- .luaweb is a custom file extension specifically for this project
+-- it uses the same syntax as lua, and works the exact same. I just wanted to be cool :sunglasses:
+-- To use the luaweb library, you first have to require it
+local luaweb = require("luaweb")
+-- Now, we need to initialize a new luawebMainObj
+-- luawebMainObj is the object that contains all the information about our HTML
+
+-- We need to pass in a table of properties for the interpreter to use
+local luawebMainObject = luaweb.new({ foo = "bar" })
+
+-- Now I have an object. But what do I do with it?
+-- Well, currently I don't have a way to edit it.
+-- Unless you want to edit the raw data, using a luawebObj
+-- But that's a bit complex and I plan to have people do it through similar methods to the property table from earlier
+-- for example, luawebMainObject:AddElement(properties)
+-- But for now, let's compile this into HTML.
+-- First, we need to get it to an HtmlObj
+
+local htmlObject = luawebMainObject:convertToHtml()
+
+-- Now we have an htmlObject! But we still need to compile it.
+-- Right now all we have it stored as is a variable. We want to turn it into a file.
+-- To do this, I'll use the compile method on it
+
+htmlObject:compile(arg[0])
+-- Now why do I have to put in arg[0]?
+-- It's hard to explain, but arg[0] is a global variable set whenever the script runs.
+-- It is set to the path of the script.
+-- For example, arg[0] could be C:\Users\TestUser\Documents\example.luaweb
+-- However, my module won't know that the script requiring it has it's own arg[0].
+-- If I try to get arg[0] in my module, it will get IT'S arg[0].
+-- So instead I just pass arg[0] in as a value
+
+-- Next, we can use the :Open() method once we've compiled our htmlObject.
+-- If we try to use :Open() before we use :compile(arg[0]), it won't work and you'll get an error
+-- However, luckily we HAVE compiled it.
+
+htmlObject:open()
+
+-- Now this script is done!
